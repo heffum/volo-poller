@@ -1,0 +1,14 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "volo-poller"
+resolve_s3 = true
+s3_prefix = "volo-poller"
+region = "us-west-2"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "TargetWebsite=\"https://volosports.com/discover?cityName=San%20Diego&subView=DAILY&view=SPORTS&sportNames%5B0%5D=Soccer\""
+image_repositories = []
+
+[default.global.parameters]
+region = "us-west-2"

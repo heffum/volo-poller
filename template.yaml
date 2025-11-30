@@ -1,0 +1,42 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Volo Poller - Website Monitoring Service
+  Monitors new men's soccer drop-in openings on volosports.com
+
+Parameters:
+  TargetWebsite:
+    Type: String
+    Default: https://example.com
+    Description: The URL of the website to monitor
+
+Resources:
+  WebsiteMonitorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: main.lambda_handler
+      Runtime: python3.9
+      Timeout: 30
+      MemorySize: 128
+      Environment:
+        Variables:
+          TARGET_WEBSITE: !Ref TargetWebsite
+      Policies:
+        - CloudWatchLogsFullAccess
+      Events:
+        ScheduleEvent:
+          Type: Schedule
+          Properties:
+            Schedule: rate(10 minutes)
+            Enabled: true
+            Name: WebsiteMonitorSchedule
+            Description: Triggers the website monitor every 10 minutes
+
+Outputs:
+  WebsiteMonitorFunction:
+    Description: "Lambda Function ARN"
+    Value: !GetAtt WebsiteMonitorFunction.Arn
+  WebsiteMonitorFunctionName:
+    Description: "Lambda Function Name"
+    Value: !Ref WebsiteMonitorFunction
